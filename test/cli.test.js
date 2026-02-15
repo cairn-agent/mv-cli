@@ -141,21 +141,21 @@ describe("CLI integration", () => {
   it("should show help with --help", async () => {
     const { stdout, code } = await runCli(["--help"]);
     assert.strictEqual(code, 0);
-    assert.ok(stdout.includes("mv store"));
-    assert.ok(stdout.includes("mv get"));
-    assert.ok(stdout.includes("mv list"));
+    assert.ok(stdout.includes("mvault store"));
+    assert.ok(stdout.includes("mvault get"));
+    assert.ok(stdout.includes("mvault list"));
   });
 
   it("should show help with -h", async () => {
     const { stdout, code } = await runCli(["-h"]);
     assert.strictEqual(code, 0);
-    assert.ok(stdout.includes("mv --"));
+    assert.ok(stdout.includes("mvault --"));
   });
 
   it("should show help and exit 1 when no command given", async () => {
     const { code, stdout } = await runCli([], baseEnv);
     assert.notStrictEqual(code, 0);
-    assert.ok(stdout.includes("mv --"));
+    assert.ok(stdout.includes("mvault --"));
   });
 
   // ─── Store ───────────────────────────────────────────────────────

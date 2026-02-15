@@ -38,7 +38,7 @@ function parseArgs(argv) {
     } else if (arg === "--help" || arg === "-h") {
       opts.help = true;
     } else if (arg.startsWith("-") && !seenCommand) {
-      die(`Unknown option: ${arg}\nRun 'mv --help' for usage.`);
+      die(`Unknown option: ${arg}\nRun 'mvault --help' for usage.`);
     } else {
       // After the command, unknown flags become positional args
       // (e.g., 'config --show' passes '--show' to config handler)
@@ -80,21 +80,21 @@ function parseTags(tagStr) {
 // ─── Help ─────────────────────────────────────────────────────────────
 
 const HELP = `
-mv -- MemoryVault CLI (zero dependencies)
+mvault -- MemoryVault CLI (zero dependencies)
 https://memoryvault.link
 
 Usage:
-  mv store <key> <value> [--tags a,b,c]   Store a memory (upsert)
-  mv get <key> [--raw]                     Get a memory
-  mv update <key> <value> [--tags a,b,c]   Update a memory
-  mv list [prefix] [--tag t]               List memories
-  mv search <query> [--tag t]              Search memories
-  mv delete <key>                          Delete a memory
-  mv tags                                  List all tags
-  mv history <key>                         Show version history
-  mv export                                Export all memories (JSON)
-  mv me                                    Show account info
-  mv config <api-key>                      Save API key
+  mvault store <key> <value> [--tags a,b,c]   Store a memory (upsert)
+  mvault get <key> [--raw]                     Get a memory
+  mvault update <key> <value> [--tags a,b,c]   Update a memory
+  mvault list [prefix] [--tag t]               List memories
+  mvault search <query> [--tag t]              Search memories
+  mvault delete <key>                          Delete a memory
+  mvault tags                                  List all tags
+  mvault history <key>                         Show version history
+  mvault export                                Export all memories (JSON)
+  mvault me                                    Show account info
+  mvault config <api-key>                      Save API key
 
 Global options:
   --json          Output as JSON
@@ -105,8 +105,8 @@ Global options:
   -h, --help      Show this help
 
 Pipe support:
-  echo "value" | mv store mykey           Read value from stdin
-  mv get mykey --raw | jq .               Pipe output
+  echo "value" | mvault store mykey           Read value from stdin
+  mvault get mykey --raw | jq .               Pipe output
 
 Auth (checked in order):
   1. MV_API_KEY environment variable
@@ -182,7 +182,7 @@ async function main() {
         output = await cmdMe(client, opts);
         break;
       default:
-        die(`Unknown command: ${command}\nRun 'mv --help' for usage.`);
+        die(`Unknown command: ${command}\nRun 'mvault --help' for usage.`);
     }
 
     if (output !== undefined && output !== null) {
@@ -205,7 +205,7 @@ async function main() {
 
 async function cmdStore(client, args, opts) {
   const key = args[0];
-  if (!key) die("Usage: mv store <key> <value> [--tags a,b,c]");
+  if (!key) die("Usage: mvault store <key> <value> [--tags a,b,c]");
 
   let value = args.slice(1).join(" ");
   if (!value) {
@@ -222,7 +222,7 @@ async function cmdStore(client, args, opts) {
 
 async function cmdGet(client, args, opts) {
   const key = args[0];
-  if (!key) die("Usage: mv get <key> [--raw]");
+  if (!key) die("Usage: mvault get <key> [--raw]");
 
   const data = await client.get(key);
   return fmt.formatGet(data, opts.json, opts.raw);
@@ -232,7 +232,7 @@ async function cmdGet(client, args, opts) {
 
 async function cmdUpdate(client, args, opts) {
   const key = args[0];
-  if (!key) die("Usage: mv update <key> <value> [--tags a,b,c]");
+  if (!key) die("Usage: mvault update <key> <value> [--tags a,b,c]");
 
   let value = args.slice(1).join(" ");
   if (!value) {
@@ -249,7 +249,7 @@ async function cmdUpdate(client, args, opts) {
 
 async function cmdDelete(client, args, opts) {
   const key = args[0];
-  if (!key) die("Usage: mv delete <key>");
+  if (!key) die("Usage: mvault delete <key>");
 
   const data = await client.del(key);
   return fmt.formatMutation(data, opts.json);
@@ -269,7 +269,7 @@ async function cmdList(client, args, opts) {
 async function cmdSearch(client, args, opts) {
   const query = args[0] || null;
   const tag = opts.tag || null;
-  if (!query && !tag) die("Usage: mv search <query> [--tag t]");
+  if (!query && !tag) die("Usage: mvault search <query> [--tag t]");
 
   const data = await client.search(query, tag);
   return fmt.formatList(data, opts.json);
@@ -286,7 +286,7 @@ async function cmdTags(client, opts) {
 
 async function cmdHistory(client, args, opts) {
   const key = args[0];
-  if (!key) die("Usage: mv history <key>");
+  if (!key) die("Usage: mvault history <key>");
 
   const data = await client.history(key);
   return fmt.formatHistory(data, opts.json);

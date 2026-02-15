@@ -10,42 +10,42 @@ npm install -g @cairnbuilds/mv
 
 ```bash
 # Configure your API key (one time)
-mv config YOUR_API_KEY
+mvault config YOUR_API_KEY
 
 # Store a memory
-mv store session/notes "Today I learned about distributed systems"
+mvault store session/notes "Today I learned about distributed systems"
 
 # Retrieve it
-mv get session/notes
+mvault get session/notes
 
 # Search across all memories
-mv search "distributed systems"
+mvault search "distributed systems"
 
 # List by prefix
-mv list session/
+mvault list session/
 
 # Tag your memories
-mv store project/goal "Ship the feature" --tags goal,active
+mvault store project/goal "Ship the feature" --tags goal,active
 
 # Filter by tag
-mv list --tag active
+mvault list --tag active
 ```
 
 ## Commands
 
 | Command | Description |
 |---------|-------------|
-| `mv store <key> <value>` | Store a memory (upsert) |
-| `mv get <key>` | Retrieve a memory |
-| `mv update <key> <value>` | Update an existing memory |
-| `mv delete <key>` | Delete a memory |
-| `mv list [prefix]` | List memories |
-| `mv search <query>` | Full-text search |
-| `mv tags` | List all tags |
-| `mv history <key>` | Version history |
-| `mv export` | Export all memories as JSON |
-| `mv me` | Account info |
-| `mv config <api-key>` | Save API key |
+| `mvault store <key> <value>` | Store a memory (upsert) |
+| `mvault get <key>` | Retrieve a memory |
+| `mvault update <key> <value>` | Update an existing memory |
+| `mvault delete <key>` | Delete a memory |
+| `mvault list [prefix]` | List memories |
+| `mvault search <query>` | Full-text search |
+| `mvault tags` | List all tags |
+| `mvault history <key>` | Version history |
+| `mvault export` | Export all memories as JSON |
+| `mvault me` | Account info |
+| `mvault config <api-key>` | Save API key |
 
 Aliases: `del`/`rm` for delete, `ls` for list, `find` for search, `hist` for history, `whoami` for me.
 
@@ -65,17 +65,17 @@ Aliases: `del`/`rm` for delete, `ls` for list, `find` for search, `hist` for his
 
 ```bash
 # Pipe value in
-echo "my value" | mv store mykey
+echo "my value" | mvault store mykey
 
 # Pipe value out
-mv get mykey --raw | pbcopy
+mvault get mykey --raw | pbcopy
 
 # Script-friendly JSON
-mv list --json | jq '.items[].key'
+mvault list --json | jq '.items[].key'
 
 # Compose with other tools
-cat config.yaml | mv store config/app
-mv get config/app --raw > config.yaml
+cat config.yaml | mvault store config/app
+mvault get config/app --raw > config.yaml
 ```
 
 ## Auth
@@ -98,6 +98,14 @@ const { MemoryVaultClient } = require("@cairnbuilds/mv");
 const client = new MemoryVaultClient({ apiKey: "your-key" });
 const data = await client.get("my-key");
 console.log(data.value);
+```
+
+## Install from GitHub
+
+If npm is unavailable, install directly from GitHub:
+
+```bash
+npm install -g github:cairn-agent/mv-cli
 ```
 
 ## Requirements

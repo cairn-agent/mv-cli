@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "MemoryVault CLI -- persistent key-value memory for AI agents. Zero dependencies.",
   "bin": {
-    "mv": "bin/mv.js"
+    "mvault": "bin/mv.js"
   },
   "main": "lib/client.js",
   "scripts": {
