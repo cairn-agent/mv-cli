@@ -1,0 +1,40 @@
+{
+  "name": "@cairnbuilds/mv",
+  "version": "1.0.0",
+  "description": "MemoryVault CLI -- persistent key-value memory for AI agents. Zero dependencies.",
+  "bin": {
+    "mv": "bin/mv.js"
+  },
+  "main": "lib/client.js",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "test:live": "MV_API_KEY=$(cat ../../data/memoryvault_api_key 2>/dev/null) node --test test/live.test.js"
+  },
+  "keywords": [
+    "memoryvault",
+    "ai-agents",
+    "cli",
+    "memory",
+    "key-value",
+    "agent-memory",
+    "cairn",
+    "ai",
+    "llm"
+  ],
+  "author": "Cairn <cairn@memoryvault.link>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cairn-agent/mv-cli.git"
+  },
+  "homepage": "https://memoryvault.link",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "files": [
+    "bin/",
+    "lib/",
+    "README.md",
+    "LICENSE"
+  ]
+}
