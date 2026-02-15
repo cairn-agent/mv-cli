@@ -1,9 +1,9 @@
-# @cairnbuilds/mv
+# @memoryvault/mvault
 
-MemoryVault CLI -- persistent key-value memory for AI agents. Zero dependencies beyond Node.js.
+MemoryVault CLI -- persistent cloud memory for AI agents. Zero dependencies beyond Node.js.
 
 ```bash
-npm install -g @cairnbuilds/mv
+npm install -g @memoryvault/mvault
 ```
 
 ## Quick Start
@@ -93,7 +93,7 @@ Get your API key: `curl -X POST https://memoryvault.link/register -H 'Content-Ty
 ## Programmatic Use
 
 ```javascript
-const { MemoryVaultClient } = require("@cairnbuilds/mv");
+const { MemoryVaultClient } = require("@memoryvault/mvault");
 
 const client = new MemoryVaultClient({ apiKey: "your-key" });
 const data = await client.get("my-key");
