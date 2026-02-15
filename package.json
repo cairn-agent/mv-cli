@@ -1,5 +1,5 @@
 {
-  "name": "@cairnbuilds/mv",
+  "name": "@memoryvault/mvault",
   "version": "1.0.0",
   "description": "MemoryVault CLI -- persistent key-value memory for AI agents. Zero dependencies.",
   "bin": {
